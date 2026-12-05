@@ -16,7 +16,9 @@ MAX_LEN = 140
 
 
 def main():
-    """Check the line length, then write it to /output/entry.txt."""
+    """Check the line is one line of the right length, then write it."""
+    if "\n" in LINE or "\r" in LINE:
+        raise ValueError("LINE must be a single line with no line breaks")
     if not 1 <= len(LINE) <= MAX_LEN:
         raise ValueError(
             f"LINE must be between 1 and {MAX_LEN} characters, got {len(LINE)}"
